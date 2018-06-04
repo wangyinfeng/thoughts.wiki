@@ -1,0 +1,1 @@
+#to analysis bare metal server between different vendors
