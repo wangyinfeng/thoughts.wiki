@@ -5,6 +5,7 @@
 - 部分受监管要求无"中间层（hypervisor）"的应用，比如金融业务，无法信任vendor提供的各层次软件，同样属于`假上云`需求
 - 异构（FPGA,GPU,xxx）需求下快速上线的诉求，避免中间层进行任何的开发，直接提供硬件能力
 - 性能（存储，网络，计算）有特别诉求的应用，不能忍受hypervisor的延时，性能损耗或性能不稳定，比如大数据计算，HPC等
+- 可以机柜外加个锁，摄像头，满足安全诉求
 
 ## 有别于VM的核心技术点
 - 无hypervisor层消耗，提供100%的计算能力给租户
@@ -31,6 +32,41 @@
     - 其他vendor是否有"专属"的概念，尤其是AWS和Azure两家？
 ## 国际玩家
 ### IBM/Softlayer
+IBM is making its SoftLayer bare metal servers available to rent on an **hourly**  
+typically takes less than 30 minutes to get an IBM SoftLayer bare metal server up and running.  
+
+SALT  
+S - SECURITY A - AVAILABILITY L - LATENCY T - TRANSPARENCY
+
+20Gbps private network
+- customer-configurable private VLANs
+- Servers available with port speeds up to 10Gbps
+20Gbps public network 
+- Servers available with port speeds up to 10Gbps
+Management Netwotk
+- KVM(keyboard, Video, Mouse) over IP - remote BMC?
+    - Remote login - how?
+Image Import/Export Tool  - ？ Also work for local disk?  
+Evault - 磁盘备份服务，只有大小可选，如何使用？策略，备份内容？  
+500GB public bandwidth？  
+提供收费OS，virus scan，硬件firewall，高级monitoring，保险增值服务  
+- Business Continuance Insurance [$5.50]
+- Redundant Power Supply [$11.00]
+
+Intel TXT
+
+SoftLayer deploys your server as configured within 2 to 4 hours - 2016
+
+77个flavor！平均每个数据中心50-60个flavor
+- SKU如何管理？订单下发后再组装上线？
+- 按月订购： 部分服务器可选memory，disk，GPU
+- 按小时订购：固定配置（memory，disk。。。）
+
+对硬件的自定义控制能力 - 自定义raid，端口bond
+- 界面提供JBOD，raid0，1，5，6，10选择
+- API - array_type_id -(Required, integer) The RAID type. 
+- API - 只有bonding true or false，没有bonding类型配置
+
 ### AWS
 - AWS bare metal是否只为VMware on AWS提供?
 ### Azure
