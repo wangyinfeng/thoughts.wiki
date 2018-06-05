@@ -41,11 +41,14 @@ S - SECURITY A - AVAILABILITY L - LATENCY T - TRANSPARENCY
 20Gbps private network
 - customer-configurable private VLANs
 - Servers available with port speeds up to 10Gbps
+
 20Gbps public network 
 - Servers available with port speeds up to 10Gbps
+
 Management Netwotk
 - KVM(keyboard, Video, Mouse) over IP - remote BMC?
     - Remote login - how?
+
 Image Import/Export Tool  - ？ Also work for local disk?  
 Evault - 磁盘备份服务，只有大小可选，如何使用？策略，备份内容？  
 500GB public bandwidth？  
