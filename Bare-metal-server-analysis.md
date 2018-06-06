@@ -75,7 +75,25 @@ SoftLayer deploys your server as configured within 2 to 4 hours - 2016
 ### AWS
 - AWS bare metal是否只为VMware on AWS提供?
 ### Azure
+Only support VMware on bare metal.
+
+Microsoft created this new service that allows the full VMware stack on Azure bare-metal hardware, co-located with other Azure services, without the help or support of the vendor.Support by third-party partner
+
+VMware is not happy with Microsoft and is likely going to be even more upset with this other party who is helping Microsoft.
+
+https://azure.microsoft.com/mediahandler/files/resourcefiles/58e3ce15-a9fd-452b-9d4a-842ac5fe853f/VMware_to_Azure_migration_TCO_guidance.pdf
+
 ### Google
+
+### inap
+- powered by openstack  
+- provide single or dual processors, not have V5 yet.  
+- so little flavor
+- only local disk, and not easy to buy
+
+**died already**
+
+小服务商无法与巨头竞争，无法定制芯片，研发加速卸载硬件，无法获取网络，存储厂商的vip支持，没有生产服务器的能力（OCP这是美好的愿望，也是巨头的游戏）
 
 # Bare Metal的前途和未来
 ## 提供Bare Metal服务的痛与乐
