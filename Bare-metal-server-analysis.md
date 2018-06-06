@@ -32,6 +32,8 @@
     - 其他vendor是否有"专属"的概念，尤其是AWS和Azure两家？
 ## 国际玩家
 ### IBM/Softlayer
+2005年开始做hosting，2013被IBM收购。10W+ server？
+
 IBM is making its SoftLayer bare metal servers available to rent on an **hourly**  
 typically takes less than 30 minutes to get an IBM SoftLayer bare metal server up and running.  
 
