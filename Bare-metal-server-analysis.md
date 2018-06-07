@@ -25,6 +25,28 @@
 ## 国内玩家
 ### 腾讯黑石
 ### 阿里神龙
+弹性裸金属服务器实现如下设计目标：
+- Any Stack on Alibaba Cloud
+- 超级计算集群
+
+目标定义明确：看齐VM，不是先上hosting
+
+MOC卡 
+- 存储，网络卸载
+- Hypervisor offloading - 啥？
+- 全无盘，没有本地盘，分钟级启动，支持高效云盘和SSD云盘，最多可以挂载16块数据盘。
+- 外部设备就是键盘、鼠标、显示器也是通过芯片模拟出来
+- VirtlO-NIC、VirtlO-Blk
+
+弹性裸金属服务器和SCC仅支持包年包月
+
+当弹性裸金属服务器发生硬件故障时，支持故障转移，数据都保留在云盘中。
+
+支持云盘、支持VPC网络、支持存储/网络设备热插拔、支持32块弹性物理网卡同时对X86、ARM、Power等CPU是兼容的
+- 弹性物理网卡？MOC卡2个光口，3个电口，电口应该都是管理使用，物理光口上虚拟化网卡出来？或是直接SRIOV？
+- 为什么要32个？为虚拟化提供passthrough网络接口
+- 内部网络带宽？除RDMA之外，实例之间的网络带宽可以到多少？
+
 ### 金山
 ### UCloud 
 ### HW
@@ -97,5 +119,8 @@ https://azure.microsoft.com/mediahandler/files/resourcefiles/58e3ce15-a9fd-452b-
 
 # Bare Metal的前途和未来
 ## 提供Bare Metal服务的痛与乐
+云计算的key就是伸缩和自动化，而bare metal在这两方面均面临很多的挑战。
+
+
 ## 使用Bare Metal的痛与乐
 ## 相比VM是否更能挣钱，or 相比使用VM，是否更加省钱
