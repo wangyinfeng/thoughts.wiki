@@ -21,9 +21,26 @@
 - `假上云`应用单点故障，不做跨AZ部署和高可用设计，上的都是雷
 
 ## 不同vendor之间竞争力差异
+- API，大厂的API能力是完备的
+- 提供的能力看齐VM，如备份，使用块存储，对象存储等
+- Flavor的选择余地
+- 运维能力/手段
+- 自定义raid，bonding
+
 # Bare metal server的主要玩家
 ## 国内玩家
 ### 腾讯黑石
+- 获取服务器时间将被缩短至 4 小时——无系统卷启动能力
+- 支持升、降配 - how？
+- 支持物理服务器快修和迁移
+- 黑石物理服务器采购于国际信赖的一流服务器厂商，包括惠普、浪潮、戴尔、联想、华为、IBM 等，为您提供可靠的硬件环境。—— 用户是否有不同厂商服务器的需求？增加了管理复杂度
+- 提供带外管理功能 —— 服务器管理网络单独通过VPN提供给租户
+- 提供回收站功能
+- 支持包年包月与按需的切换，按需对大客户提供
+- 运维辅助组件(TsysAgent) 是黑石物理机运维管理功能的基础组件，主要用于支撑重置密码、下发 EIP 隧道配置等功能。—— 监控通过OS内部安装agent提供，agent本身对资源的消耗，以及安全影响
+- 提供数据中心托管业务——瞄准大客户利旧需求？特殊用户安全需求？
+- 只有线下申请服务，不能开放购买
+
 ### 阿里神龙
 弹性裸金属服务器实现如下设计目标：
 - Any Stack on Alibaba Cloud
@@ -48,10 +65,21 @@ MOC卡
 - 内部网络带宽？除RDMA之外，实例之间的网络带宽可以到多少？
 
 ### 金山
+- 硬盘Raid 自定义，网卡Bond自定义
+- 只有本地盘提供，少量flavor
+
 ### UCloud 
+- 只提供数据库型和SSD型，flavor太少，均为本地盘
+- 自定义raid配置
+
+### 青云
+- 提供四种通用机型，支持按需与包年包月
+- 10 分钟完成 OS 部署上线 —— 本地盘启动
+
 ### HW
 - HW的"专属"是否是一个好的归宿
     - 其他vendor是否有"专属"的概念，尤其是AWS和Azure两家？
+
 ## 国际玩家
 ### IBM/Softlayer
 2005年开始做hosting，2013被IBM收购。10W+ server？
@@ -95,7 +123,14 @@ SoftLayer deploys your server as configured within 2 to 4 hours - 2016
 - API - 只有bonding true or false，没有bonding类型配置
 
 ### AWS
-- AWS bare metal是否只为VMware on AWS提供?
+i3.metal - 只是i3系列中的一个，并不作为单独计算类别提供
+- 25Gbps
+- i3.metal 实例由 Intel Xeon E5-2686 v4 (Broadwell) 处理器提供支持，该处理器配备 36 个超线程内核、512GiB 内存和 15.2TB 基于 NVMe SSD 的实例存储。—— 只有一个flavor
+- 系统盘非本地盘，挂系统卷启动，可添加EBS卷
+- 可添加一个网络设备eth1
+- AWS bare metal是否只为VMware on AWS提供? - no，大数据，容器，特殊的license
+- 裸机实例基于 Nitro 系统、一系列由 AWS 构建的硬件卸载和服务器保护组件而构建；——可能将来hypervisor也要卸载到硬件
+
 ### Azure
 Only support VMware on bare metal.
 
@@ -112,10 +147,11 @@ https://azure.microsoft.com/mediahandler/files/resourcefiles/58e3ce15-a9fd-452b-
 - provide single or dual processors, not have V5 yet.  
 - so little flavor
 - only local disk, and not easy to buy
-
-**died already**
-
-小服务商无法与巨头竞争，无法定制芯片，研发加速卸载硬件，无法获取网络，存储厂商的vip支持，没有生产服务器的能力（OCP这是美好的愿望，也是巨头的游戏）
+## Conclusion
+- Small vendors are **dying**
+- Ali与AWS方向是一致的，不是单纯卖服务器，而是未来架构的preview
+- IBM，腾讯，HW是有市场就抢，只做生意不讲信念
+- 能做出竞争力的，需要有硬件能力，服务器，芯片，存储，网络的**硬**能力
 
 # Bare Metal的前途和未来
 ## 提供Bare Metal服务的痛与乐
