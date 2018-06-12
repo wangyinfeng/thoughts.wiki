@@ -140,8 +140,6 @@ VMware is not happy with Microsoft and is likely going to be even more upset wit
 
 https://azure.microsoft.com/mediahandler/files/resourcefiles/58e3ce15-a9fd-452b-9d4a-842ac5fe853f/VMware_to_Azure_migration_TCO_guidance.pdf
 
-### Google
-
 ### inap
 - powered by openstack  
 - provide single or dual processors, not have V5 yet.  
@@ -160,3 +158,9 @@ https://azure.microsoft.com/mediahandler/files/resourcefiles/58e3ce15-a9fd-452b-
 
 ## 使用Bare Metal的痛与乐
 ## 相比VM是否更能挣钱，or 相比使用VM，是否更加省钱
+- 公有云本质是通过规模效应降低成本，host在公有云上的bare metal，如果不存在不可预期的资源伸缩，所能够缩减的成本是有限的
+    - 只需付出服务器的成本，配套的网络，存储设备成本较小
+- 公有云提供了多AZ，多地域部署，对需要业务冗余或就近介入的服务有收益，且公网普遍提供多线BGP，相比自建要成本更低
+- 具备更加丰富的配套服务选择，不用自行开发维护
+
+
